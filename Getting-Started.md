@@ -68,4 +68,6 @@ foreach($result as $key=>$value){
 }
 ```
 
+**If you need to know what values are available for a given API response, please [refer to the our developer documentation](http://developer.postmarkapp.com/).**
+
 **Next, check out more advanced sending options on our [Sending Email](sending-email) wiki page, and the other topics listed in the sidebar on the right of this wiki.**
