@@ -32,7 +32,7 @@ $bounces = $client->getBounce($bounceId);
 $client = new PostmarkClient("<server token>");
 
 $bounceId = 42;
-$bounceDump = $client->getBounceDump(bounceId);
+$bounceDump = $client->getBounceDump($bounceId);
 ```
 
 #### Activate a Bounce:
@@ -41,7 +41,7 @@ $bounceDump = $client->getBounceDump(bounceId);
 $client = new PostmarkClient("<server token>");
 
 $bounceId = 42;
-$bounceActivationStatus = $client->activateBounce(bounceId);
+$bounceActivationStatus = $client->activateBounce($bounceId);
 ```
 
 #### Get Bounce Tags:
