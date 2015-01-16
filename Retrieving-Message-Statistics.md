@@ -15,7 +15,7 @@ $outboundOverviewStats = $client
 $client = new PostmarkClient("<server token>");
 
 $outboundSentCounts = $client
-	.getOutboundSendStatistics("tag1",'2014-12-15', '2014-12-25')
+	.getOutboundSendStatistics("tag1",'2014-12-15', '2014-12-25');
 ```
 
 #### Get Bounce Counts:
@@ -24,7 +24,7 @@ $outboundSentCounts = $client
 $client = new PostmarkClient("<server token>");
 
 $outboundBounceCounts = $client
-	.getOutboundBounceStatistics("tag1", '2014-12-15', '2014-12-25')
+	.getOutboundBounceStatistics("tag1", '2014-12-15', '2014-12-25');
 ```
 
 #### Get SPAM Complaints:
@@ -33,7 +33,7 @@ $outboundBounceCounts = $client
 $client = new PostmarkClient("<server token>");
 
 $spamComplaints = $client->
-	getOutboundSpamComplaintStatistics("tag1",'2014-12-15', '2014-12-25')
+	getOutboundSpamComplaintStatistics("tag1",'2014-12-15', '2014-12-25');
 ```
 
 #### Get Tracked Email Counts:
@@ -42,7 +42,7 @@ $spamComplaints = $client->
 $client = new PostmarkClient("<server token>");
 
 $trackingCounts = $client->
-	getOutboundTrackedStatistics("tag1",'2014-12-15', '2014-12-25')
+	getOutboundTrackedStatistics("tag1",'2014-12-15', '2014-12-25');
 
 ```
 
