@@ -18,7 +18,7 @@ $client = new PostmarkClient("<server token>");
 
 $messageId = "sent message id";
 $messageDetail = $client->
-	getOpenStatisticsForMessage(messageId);
+	getOpenStatisticsForMessage($messageId);
 ```
 
 
