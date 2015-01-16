@@ -4,7 +4,6 @@ The Postmark API allows sending and tracking emails with as little as a To, From
 
 ```php
 function sendTestMessage(){
-	
 	$client = new PostmarkClient("<server token>");
 
 	try{
@@ -25,25 +24,28 @@ function sendTestMessage(){
 If you'd like to send more sophisticated emails, you can use the `PostmarkMessage` class:
 
 ```php
+use Postmark\Models\PostmarkAttachment;
+use Postmark\PostmarkClient;
 
-$attachment = PostmarkAttachment::fromFile
-                  (dirname(__FILE__). '/test.jpg', 'attachment-file-name.jpg', image/jpg');
-$message = [
-    'To' => "recipient@example.com",
-    'From' => "sender@example.com",
-    'TrackOpens' => true,
-    'Subject' => "A complex email",
-    'TextBody' => "Plain Text Body",
-    'HtmlBody' => "<html><body><img src=\"cid:attachment-file-name.jpg\"/></body></html>",
-    'Tag' => "New Year's Email Campaign",
-    'Headers' => [ "X-CUSTOM-HEADER" => "Header content"],
-	'Attachments' => [$attachment]
-];
+function sendBatchOfEmails(){
+	$attachment = PostmarkAttachment::fromFile
+	                  (dirname(__FILE__). '/test.jpg', 'attachment-file-name.jpg', image/jpg');
+	$message = [
+	    'To' => "recipient@example.com",
+	    'From' => "sender@example.com",
+	    'TrackOpens' => true,
+	    'Subject' => "A complex email",
+	    'TextBody' => "Plain Text Body",
+	    'HtmlBody' => "<html><body><img src=\"cid:attachment-file-name.jpg\"/></body></html>",
+	    'Tag' => "New Year's Email Campaign",
+	    'Headers' => [ "X-CUSTOM-HEADER" => "Header content"],
+		'Attachments' => [$attachment]
+	];
 
-$client = new PostmarkClient("<server token>");
+	$client = new PostmarkClient("<server token>");
 
-$sendResult = $client->sendEmail($message);
-
+	$sendResult = $client->sendEmail($message);
+}
 ```
 
 _Take special note that you can enable and disable message tracking (only messages with an HTML body can be tracked). You may also set custom headers, as well include attachments (Here, it's referenced by the `img` tag of the HTML email body)._
