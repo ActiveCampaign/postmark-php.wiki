@@ -42,4 +42,30 @@ function sendTestMessage(){
 
 This is the bare-minimum to send an email using the Postmark client, but you can do a great deal more with with the Postmark-PHP library. Take special note that you should replace `<server token>` with the token you obtained in item two of the pre-requisites, and replace `<sender signature>` with the signature you obtained from item three of the pre-requisites above.
 
+### About Responses from API Calls:
+
+Most API calls return results that you will want to use in your application. Since your project may have coding styles related to when to use associative arrays versus object member access, our API responses return dynamic objects that can be used with either style of access, for example:
+
+```php
+$id = 42;
+$result = $client->getBounce($id);
+
+//We can now access the members of the result through various syntaxes:
+
+//Array or object access:
+$result['dumpAvailable'];
+$result->dumpAvailable;
+
+//Case-insensitive, too:
+$result->DumpAVAILABLE;
+
+//As well as underscore case handling:
+$result['dump_available'];
+
+//You also iterate over the result:
+foreach($result as $key=>$value){
+   echo "$key:$value";
+}
+```
+
 **Next, check out more advanced sending options on our [Sending Email](sending-email) wiki page, and the other topics listed in the sidebar on the right of this wiki.**
