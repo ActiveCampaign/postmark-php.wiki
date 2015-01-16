@@ -23,7 +23,7 @@ $inboundMessage = $client->getInboundMessageDetails($inboundMessageId);
 
 #### Bypass Inbound Rule for Message:
 
-**See [Inbound Rules](Inbound-Rules) for more information.**
+(See our [developer documentation on *Inbound Rules*](http://developer.postmarkapp.com/developer-api-triggers-rules.html) for more information.)
 
 ```php
 $client = new PostmarkClient("<server token>");
