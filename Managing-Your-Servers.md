@@ -45,7 +45,7 @@ echo $updatedServer->name;
 
 #### Deleting a Server:
 
-**Since this a destructive operation, you must request that this feature be enabled for your account from support: [support@postmarkapp.com](mailto:support@postmarkapp.com?subject=Please enable the DELETE Server API for my account.)**
+**Since this is a destructive operation, you must request that this feature be enabled for your account from support: [support@postmarkapp.com](mailto:support@postmarkapp.com?subject=Please enable the DELETE Server API for my account.)**
 
 ```php
 $adminClient = new PostmarkAdminClient("<account token>");
