@@ -57,16 +57,20 @@ $result['dumpAvailable'];
 $result->dumpAvailable;
 
 //Case-insensitive, too:
+$result['DuMpAvAilAbLe'];
 $result->DumpAVAILABLE;
 
 //As well as underscore case handling:
 $result['dump_available'];
+$result->dump_available;
 
 //You also iterate over the result:
 foreach($result as $key=>$value){
    echo "$key:$value";
 }
 ```
+
+We believe that this provides a more forgiving style of access to the API responses, while still allowing you the flexibility to match your project's style.
 
 **If you need to know what values are available for a given API response, please [refer to the our developer documentation](http://developer.postmarkapp.com/).**
 
