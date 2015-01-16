@@ -31,7 +31,7 @@ foreach($servers->servers as $key=>$server){
 $adminClient = new PostmarkAdminClient("<account token>");
 
 $serverId = 42;
-$server = $adminClient->getServer(serverId);
+$server = $adminClient->getServer($serverId);
 ```
 
 #### Updating a Server:
