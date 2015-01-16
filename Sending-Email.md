@@ -55,18 +55,27 @@ _Take special note that you can enable and disable message tracking (only messag
 You may send an `Array` of message objects in one call to the API. This is more efficient than sending emails individually, but consider bandwidth and message payload limits to determine how many messages to send at once:
 
 ```php
-$client = new PostmarkClient("<server token>");
+//Create messages:
+$message1 = ['To' => "someone@someplace.com",
+             'Cc' => "someoneelse@someplace.com",
+             'Subject' => "Message 1",
+             'TextBody' =>"Some plain text",
+             'From' => "you@yourdomain.com"];
 
-// Generate some messages to send:
-$messages = createBatchOfEmails();
+$message2 = ['To' => "someone@someplace.com",
+             'Cc' => "someoneelse@someplace.com",
+             'Subject' => "Message 1",
+             'HtmlBody' =>"<b>HELLO!</b>",
+             'From' => "you@yourdomain.com"];
 
-// Send the messages.
-$results = $client->sendEmailBatch($messages);
+$newClient = new PostmarkClient("server_token");
 
-// iterate over each result to confirm 
-//the message was sent successfully.
+//Pass the messages as an array to the `sendEmailBatch` function.
+$responses = newClient->sendEmailBatch([$message1, $message2]);
 
-foreach($results as $key=>$result){
-	echo $result;
+foreach($responses as $key=>$response){
+	echo $response;
 }
 ```
+
+For more information about what fields can be set on messages, refer to the [Postmark developer documentation](http://developer.postmarkapp.com/developer-send-api.html).
