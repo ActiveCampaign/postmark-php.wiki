@@ -71,7 +71,7 @@ $message2 = ['To' => "someone@someplace.com",
 $newClient = new PostmarkClient("server_token");
 
 //Pass the messages as an array to the `sendEmailBatch` function.
-$responses = newClient->sendEmailBatch([$message1, $message2]);
+$responses = $newClient->sendEmailBatch([$message1, $message2]);
 
 foreach($responses as $key=>$response){
 	echo $response;
