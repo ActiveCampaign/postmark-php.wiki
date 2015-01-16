@@ -5,6 +5,29 @@ Getting started with Postmark is very easy. Let's talk about pre-requisites:
 2. A "Server Token": [Set up a new 'server' in your account](https://postmarkapp.com/servers).
 3. A "Sender Signature": [Create a sender signature](https://postmarkapp.com/signatures/new).
 
+### Installation:
+
+Postmark-PHP is available as a Composer package on [Packagist.org](https://packagist.org/packages/wildbit/postmark-php).
+
+To install it in your project, simply run:
+
+```bash
+composer require wildbit/postmark-php
+```
+
+After this runs successfully, you will want to include two classes in your application logic:
+
+```php
+use Postmark\PostmarkClient;
+use Postmark\Models\PostmarkException;
+```
+
+If you intend to use the Admin capabilities of the API, you may include the following class:
+
+```php
+use Postmark\PostmarkAdminClient;
+```
+
 ### Sending your first email:
 
 Postmark is designed to make sending email super easy, the following snippet shows how easy it is to get started:
