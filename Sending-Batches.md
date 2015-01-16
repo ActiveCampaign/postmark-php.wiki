@@ -1,4 +1,4 @@
-The Postmark batch API allows you to send up to 500 messages at a time. To do so, create messages that follow the same names as outlined in the [Postmark developer documentation](http://developer.postmarkapp.com/developer-send-api.html)
+The Postmark batch API allows you to send up to 500 messages at a time. To do so, create messages that follow the same names as outlined in the [Postmark developer documentation](http://developer.postmarkapp.com/developer-send-api.html).
 
 ```php
 //Create messages that follow the JSON naming convention
