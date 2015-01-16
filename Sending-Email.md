@@ -3,7 +3,7 @@ The Postmark API allows sending and tracking emails with as little as a To, From
 #### Sending a Simple Email:
 
 ```php
-functionSendTestMessage(){
+function sendTestMessage(){
 	
 	$client = new PostmarkClient("<server token>");
 
