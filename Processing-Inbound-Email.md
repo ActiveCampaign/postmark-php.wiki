@@ -29,5 +29,5 @@ $inboundMessage = $client->getInboundMessageDetails($inboundMessageId);
 $client = new PostmarkClient("<server token>");
 
 $inboundMessageId = "a message id";
-$bypassResult = $client->bypassInboundMessageRules(inboundMessageId);
+$bypassResult = $client->bypassInboundMessageRules($inboundMessageId);
 ```
