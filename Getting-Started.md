@@ -1,0 +1,45 @@
+Getting started with Postmark is very easy. Let's talk about pre-requisites:
+
+### Pre-requisites:
+1. A Postmark Account: [Sign up for a new account](https://postmarkapp.com/sign_up).
+2. A "Server Token": [Set up a new 'server' in your account](https://postmarkapp.com/servers).
+3. A "Sender Signature": [Create a sender signature](https://postmarkapp.com/signatures/new).
+
+### Sending your first email:
+
+Postmark is designed to make sending email super easy, the following snippet shows how easy it is to get started:
+
+```php
+//import the classes we'll be using.
+use Postmark\PostmarkClient;
+use Postmark\Models\PostmarkException;
+
+function sendTestMessage(){
+	
+	$client = new PostmarkClient("<server token>");
+
+	try{
+		$sendResult = $client->sendEmail("<sender signature>", 
+			"ben@example.com", 
+			"Hello from Postmark!",
+			"This is just a friendly 'hello' from your friends at Postmark.");
+
+	}catch(PostmarkException $ex){
+		// If client is able to communicate with the API in a timely fashion,
+		// but the message data is invalid, or there's a server error,
+		// a PostmarkException can be thrown.
+		echo $ex->httpStatusCode;
+		echo $ex->message;
+		echo $ex->postmarkApiErrorCode;
+
+	}catch(Exception $generalException){
+		// A general exception is thown if the API
+		// was unreachable or times out.
+	}
+}
+
+```
+
+This is the bare-minimum to send an email using the Postmark client, but you can do a great deal more with with the Postmark-PHP library. Take special note that you should replace `<server token>` with the token you obtained in item two of the pre-requisites, and replace `<sender signature>` with the signature you obtained from item three of the pre-requisites above.
+
+**Next, check out more advanced sending options on our [Sending Email](sending-email) wiki page, and the other topics listed in the sidebar on the right of this wiki.**

@@ -4,4 +4,4 @@
 
 ### Getting Started:
 
-If you're new to Postmark, _welcome_! You can get started with the latest version of the PHP client on our [Getting Started](Getting-Started) wiki page.
+If you're new to Postmark, _welcome_! You can get started with the latest version of the PHP $client on our [Getting Started](Getting-Started) wiki page.
