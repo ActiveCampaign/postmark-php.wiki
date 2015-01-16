@@ -37,28 +37,25 @@ Postmark is designed to make sending email super easy, the following snippet sho
 use Postmark\PostmarkClient;
 use Postmark\Models\PostmarkException;
 
-function sendTestMessage(){
-	
-	$client = new PostmarkClient("<server token>");
+$client = new PostmarkClient("<server token>");
 
-	try{
-		$sendResult = $client->sendEmail("<sender signature>", 
-			"ben@example.com", 
-			"Hello from Postmark!",
-			"This is just a friendly 'hello' from your friends at Postmark.");
+try{
+	$sendResult = $client->sendEmail("<sender signature>", 
+		"ben@example.com", 
+		"Hello from Postmark!",
+		"This is just a friendly 'hello' from your friends at Postmark.");
 
-	}catch(PostmarkException $ex){
-		// If client is able to communicate with the API in a timely fashion,
-		// but the message data is invalid, or there's a server error,
-		// a PostmarkException can be thrown.
-		echo $ex->httpStatusCode;
-		echo $ex->message;
-		echo $ex->postmarkApiErrorCode;
+}catch(PostmarkException $ex){
+	// If client is able to communicate with the API in a timely fashion,
+	// but the message data is invalid, or there's a server error,
+	// a PostmarkException can be thrown.
+	echo $ex->httpStatusCode;
+	echo $ex->message;
+	echo $ex->postmarkApiErrorCode;
 
-	}catch(Exception $generalException){
-		// A general exception is thown if the API
-		// was unreachable or times out.
-	}
+}catch(Exception $generalException){
+	// A general exception is thown if the API
+	// was unreachable or times out.
 }
 
 ```
