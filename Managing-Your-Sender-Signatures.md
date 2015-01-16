@@ -7,7 +7,7 @@ _Postmark provides additional protections through industry standard "DKIM" and "
 
 The `PostmarkAdminClient` allows you to Create, Read, Update, and Delete Sender Signatures.
 
-#### Creating a new Sender Signature:
+#### Creating a Sender Signature:
 
 ```php
 $adminClient = new PostmarkAdminClient("<account token>");
@@ -23,7 +23,7 @@ $adminClient = new PostmarkAdminClient("<account token>");
 
 $signatureId = 42;
 $updatedSignature = $adminClient->
-    editSenderSignature(signatureId, "Johnny Appleseed");
+    editSenderSignature($signatureId, "John Appleseed");
 ```
 
 #### Getting a Single Sender Signature:
@@ -33,7 +33,7 @@ $adminClient = new PostmarkAdminClient("<account token>");
 
 $signatureId = 42;
 $signature = $adminClient->
-    getSenderSignature(signatureId);
+    getSenderSignature($signatureId);
 ```
 
 #### Getting a List of Sender Signatures:
@@ -54,5 +54,5 @@ foreach($signatures->senderSignatures as $key=>$signature){
 $adminClient = new PostmarkAdminClient("<account token>");
 
 $signatureId = 42;
-$result = $adminClient->deleteSenderSignature(signatureId);
+$result = $adminClient->deleteSenderSignature($signatureId);
 ```
