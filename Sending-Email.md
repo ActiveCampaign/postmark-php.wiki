@@ -26,8 +26,8 @@ If you'd like to send more sophisticated emails, you can use the `PostmarkMessag
 
 ```php
 
-$attachment = PostmarkAttachment::fromFile(dirname(__FILE__). '/test.jpg', 'attachment-file-name.jpg', image/jpg')
-
+$attachment = PostmarkAttachment::fromFile
+                  (dirname(__FILE__). '/test.jpg', 'attachment-file-name.jpg', image/jpg');
 $message = [
     'To' => "recipient@example.com",
     'From' => "sender@example.com",
@@ -40,7 +40,8 @@ $message = [
 	'Attachments' => [$attachment]
 ];
 
-$client = new PostmarkClient("<server token>")
+$client = new PostmarkClient("<server token>");
+
 $sendResult = $client->sendEmail($message);
 
 ```
