@@ -19,7 +19,7 @@ $currentTime = date("c");
 $attachment = PostmarkAttachment::fromRawData("attachment content", "hello.txt", "text/plain");
 
 $sendResult = $client->sendEmail('sender@example.com,
-	'recipient@example.com,
+	'recipient@example.com',
 	"Hello from the PHP Postmark Client Tests! ($currentTime)",
 	'<b>Hi there!</b>',
 	'This is a text body for a test email.',
@@ -42,8 +42,8 @@ $attachment = PostmarkAttachment::fromFile(dirname(__FILE__) . '/logo.png',
 			"logo.png", "image/png");
 
 $sendResult = $client->sendEmail('sender@example.com,
-	'recipient@example.com,
-	"Hello from the PHP Postmark Client Examples!",
+	'recipient@example.com',
+	'Hello from the PHP Postmark Client Examples!',
 	'<b>Hi there! This is an inlined image attachment: <img src="cid:logo.png"/></b>',
 	'This is a text body for a example email.',
 	NULL, true, NULL, NULL, NULL, NULL, [$attachment]);
