@@ -7,7 +7,7 @@ function sendTestMessage(){
 	$client = new PostmarkClient("<server token>");
 
 	try{
-		$sendResult = $client.sendMessage("<sender signature>", 
+		$sendResult = $client.sendEmail("<sender signature>", 
 			"ben@example.com", 
 			"Hello from Postmark!",
 			"This is just a friendly hello from your friends at Postmark.");
@@ -20,8 +20,6 @@ function sendTestMessage(){
 ```
 
 #### Sending Complex Emails:
-
-If you'd like to send more sophisticated emails, you can use the `PostmarkMessage` class:
 
 ```php
 use Postmark\Models\PostmarkAttachment;
@@ -50,7 +48,7 @@ function sendBatchOfEmails(){
 
 _Take special note that you can enable and disable message tracking (only messages with an HTML body can be tracked). You may also set custom headers, as well include attachments (Here, it's referenced by the `img` tag of the HTML email body)._
 
-#### Send a Batch of Emails:
+#### Send a Complex Email:
 
 You may send an `Array` of message objects in one call to the API. This is more efficient than sending emails individually, but consider bandwidth and message payload limits to determine how many messages to send at once:
 
