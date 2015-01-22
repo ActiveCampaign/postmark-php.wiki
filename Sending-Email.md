@@ -48,7 +48,7 @@ function sendBatchOfEmails(){
 
 _Take special note that you can enable and disable message tracking (only messages with an HTML body can be tracked). You may also set custom headers, as well include attachments (Here, it's referenced by the `img` tag of the HTML email body)._
 
-#### Send a Complex Email:
+#### Send a Batch of Email:
 
 You may send an `Array` of message objects in one call to the API. This is more efficient than sending emails individually, but consider bandwidth and message payload limits to determine how many messages to send at once:
 
