@@ -7,7 +7,7 @@ function sendTestMessage(){
 	$client = new PostmarkClient("<server token>");
 
 	try{
-		$sendResult = $client.sendEmail("<sender signature>", 
+		$sendResult = $client->sendEmail("<sender signature>", 
 			"ben@example.com", 
 			"Hello from Postmark!",
 			"This is just a friendly hello from your friends at Postmark.");
