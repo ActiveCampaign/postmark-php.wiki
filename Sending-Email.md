@@ -42,7 +42,7 @@ function sendBatchOfEmails(){
 
 	$client = new PostmarkClient("<server token>");
 
-	$sendResult = $client->sendEmail($message);
+	$sendResult = $client-> sendEmailBatch([$message]);
 }
 ```
 
