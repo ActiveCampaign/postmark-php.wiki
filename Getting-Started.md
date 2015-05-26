@@ -33,7 +33,8 @@ use Postmark\PostmarkAdminClient;
 Postmark is designed to make sending email super easy, the following snippet shows how easy it is to get started:
 
 ```php
-//import the classes we'll be using.
+//import the classes we'll be using and require the autoloader if it hasn't been already.
+require_once('./vendor/autoload.php');
 use Postmark\PostmarkClient;
 use Postmark\Models\PostmarkException;
 
