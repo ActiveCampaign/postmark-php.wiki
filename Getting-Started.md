@@ -38,9 +38,8 @@ require_once('./vendor/autoload.php');
 use Postmark\PostmarkClient;
 use Postmark\Models\PostmarkException;
 
-$client = new PostmarkClient("<server token>");
-
 try{
+        $client = new PostmarkClient("<server token>");
 	$sendResult = $client->sendEmail("<sender signature>", 
 		"ben@example.com", 
 		"Hello from Postmark!",
