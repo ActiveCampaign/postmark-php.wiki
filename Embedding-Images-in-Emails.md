@@ -42,8 +42,8 @@ use Postmark\Models\PostmarkAttachment;
 // Create Client
 $client = new PostmarkClient(<server token>);
 
-$attachment = PostmarkAttachment::fromFile(dirname(__FILE__) . '/logo.png',
-            "logo.png", "image/png");
+$attachment = PostmarkAttachment::fromFile(
+   dirname(__FILE__) . '/logo.png', "logo.png", "image/png");
 
 // Make a request
 $sendResult = $client->sendEmailWithTemplate(
