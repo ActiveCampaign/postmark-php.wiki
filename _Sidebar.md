@@ -13,4 +13,4 @@
 * [Managing Your Account](Managing-Your-Account)
 	* [Managing Your Servers](Managing-Your-Servers)
 	* [Managing Your Sender Signatures](Managing-Your-Sender-Signatures)
-* [Dealing with SSL Errors](Using Postmark PHP on Windows)
+* [Dealing with SSL Errors](SSL Errors on Windows)
