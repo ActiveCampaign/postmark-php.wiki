@@ -29,7 +29,7 @@ After you require the Postmark library into your project, set the following glob
 
 `PostmarkClientBase::$VERIFY_SSL = false`
 
-This will still allow you to connect to the Postmark API using a TLS connection, but it's possible that a Man-in-the-middle attack impersonate the Postmark API and this would go undetected by your client code.
+This will still allow you to connect to the Postmark API using a TLS connection (which is encrypted), but it's possible that a Man-in-the-middle attack could impersonate the Postmark API, and this would go undetected by your client code.
 
 #### OPTION 3 (Not recommended):
 
