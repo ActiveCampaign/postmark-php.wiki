@@ -10,6 +10,8 @@ Although it's not a problem *specific* to the Postmark library, we see it freque
 
 #### OPTION 1 (Harder, but more secure):
 
+###### Note that these instructions use windows directories, but the same process will work for linux installations by using linux-specific paths.
+
 1. Download and save the [CA bundle](https://raw.githubusercontent.com/bagder/ca-bundle/master/ca-bundle.crt), to a location of your choice, perhaps `c:\curl_ca_bundle.crt`
 2. In `c:\windows`, if there is not already a `php.ini` text file, create one.
 3. Add or update the following lines to the php.ini:
