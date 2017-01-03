@@ -2,6 +2,8 @@
 
 The `postmark-php` project includes a full integration test suite to confirm that all functionality is working before each new release. Given the nature of Postmark, we feel that integration tests are appropriate, as "unit" tests that isolated the library from the Postmark API would not really prove that the client library was compatible/working with the REST API.
 
+Another important point is due to the nature of the integration tests, you may need to run multiple passes to populate some data in your test account. Specifically, some tests rely on stats data to be pre-populated, populating this on every run could make the tests more flakey, as stats are processed asynchronously. Instead, the Postmark team queries against internal test data for these tests, which ensures they run quickly and rarely produce "false negatives."
+
 ### Setting Testing Keys
 
 To run the tests locally, a copy of the `testing_keys.json.example` file needs to be copied to `testing_keys.json` and filled with appropriate values. The `testing_keys.json` file is ignored from the repo, so it is safe to put private tokens/domains in this file, and be assured that they will not accidentally get published to GitHub.
