@@ -14,7 +14,7 @@ If you have a fork of the project set up in Travis CI, you can use `set_travis_v
 
 One of the critical downsides of Integration Tests is that they are inherently harder to configure. As a policy Postmark makes every effort to prevent spam from being sent through our API. One consequence of this policy is that _Postmark will not publish any "test" tokens for potential contributors to use for running integration tests of our libraries_. The reason for this is that publicly exposing tokens in this repository could allow a spammer to send a limited amount of junk email through our system. 
 
-We recognize policy could penalize potential contributors, but Postmark has been able to achieve a very high inbox rate, and very low time-to-inbox times because we have such a strong policy against junk mail.
+We recognize this policy could penalize potential contributors, but Postmark has been able to achieve a very high inbox rate, and very low time-to-inbox times because we have such a strong policy against junk mail.
 
 Having said all of that, if you'd like to make substantial contributions to the project, please contact [Postmark Support](http://support.postmarkapp.com/), and we will be happy to work with you. For smaller/trivial contributions, feel free to open a Pull Request, and one of the project maintainers will be responsible for ensuring the integration tests have passed before merging it.
 
