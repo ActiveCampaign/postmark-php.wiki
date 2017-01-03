@@ -6,7 +6,7 @@ The `postmark-php` project includes a full integration test suite to confirm tha
 
 To run the tests locally, a copy of the `testing_keys.json.example` file needs to be copied to `testing_keys.json` and filled with appropriate values. The `testing_keys.json` file is ignored from the repo, so it is safe to put private tokens/domains in this file, and be assured that they will not accidentally get published to GitHub.
 
-#### Using Travis CI with your fork.
+#### Using Travis CI with your fork:
 
 If you have a fork of the project set up in Travis CI, you can use `set_travis_vars.sh` script to publish variables found in `testing_keys.json` to Travis. Again, these will remain private, as they are encrypted and never displayed publicly by the Travis interface/system.
 
