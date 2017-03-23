@@ -41,7 +41,7 @@ $currentTime = date("c");
 $attachment = PostmarkAttachment::fromFile(dirname(__FILE__) . '/logo.png',
 			"logo.png", "image/png");
 
-$sendResult = $client->sendEmail('sender@example.com,
+$sendResult = $client->sendEmail('sender@example.com',
 	'recipient@example.com',
 	'Hello from the PHP Postmark Client Examples!',
 	'<b>Hi there! This is an inlined image attachment: <img src="cid:logo.png"/></b>',
