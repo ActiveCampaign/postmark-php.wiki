@@ -18,7 +18,7 @@ $currentTime = date("c");
 // this defaults to `application/octet-stream` if you do not specify it.
 $attachment = PostmarkAttachment::fromRawData("attachment content", "hello.txt", "text/plain");
 
-$sendResult = $client->sendEmail('sender@example.com,
+$sendResult = $client->sendEmail('sender@example.com',
 	'recipient@example.com',
 	"Hello from the PHP Postmark Client Tests! ($currentTime)",
 	'<b>Hi there!</b>',
