@@ -5,6 +5,7 @@
 * [Sending Email](Sending-Email)
 	* [Sending Attachments](Sending-Attachments)
 	* [Sending Batches of Email](Sending-Batches)
+        * [Sending Using a Template](Using-Templates)
 * [Searching Sent Messages](Searching-Sent-Messages)
 * [Analyzing Sent Messages](Analyzing-Sent-Messages)
 * [Processing Inbound Email](Processing-Inbound-Email)
