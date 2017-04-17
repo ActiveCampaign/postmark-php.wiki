@@ -24,4 +24,5 @@ $sendResult = $client->sendEmailWithTemplate(
 );
 
 echo $sendResult->message ."\r\n";
-?>```
+?>
+```
