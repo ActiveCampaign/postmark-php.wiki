@@ -4,7 +4,7 @@ Templates also automatically inline stylesheets, which makes maintaining them an
 
 To use a template, first create it inside of one of your [Postmark Servers](https://account.postmarkapp.com/servers). After you create the template, take a note of the Template's ID, you will use that in the example code below:
 
-```
+```php
 <?php
 require_once('./vendor/autoload.php');
 
