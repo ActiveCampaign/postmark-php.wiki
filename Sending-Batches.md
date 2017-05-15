@@ -19,4 +19,10 @@ $newClient = new PostmarkClient("server_token");
 
 //Pass the messages as an array to the `sendEmailBatch` function.
 $responses = $newClient->sendEmailBatch([$message1, $message2]);
+
+// The response from the batch API returns an array of responses for each
+// message sent. You can iterate over it to get the individual results of sending.
+foreach($responses as $key=>$response){
+	var_dump($response);
+}
 ```
