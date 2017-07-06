@@ -6,7 +6,7 @@ This results in error messages like the following:
 cURL error 60: SSL certificate problem: unable to get local issuer certificate in...
 ```
 
-Although it's not a problem *specific* to the Postmark library, we see it frequently enough that we wanted to share how to resolve it, when you're developing on Windows.
+Although it's not a problem *specific* to the Postmark library, we see it frequently enough that we wanted to share how to resolve it. This issue appears to happen more frequently on Windows, but the following instructions can be adapted to solve the issue on macOS and Linux.
 
 #### OPTION 1 (Harder, but more secure):
 
