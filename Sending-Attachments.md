@@ -1,7 +1,8 @@
-You may add file attachments to any outgoing email provided they comply with the current [white-list](http://developer.postmarkapp.com/developer-send-api.html#attachments) of accepted email attachments. You may add as many attachments as you like as long as you don't go past the total size limit of 10MB.
+You may add file attachments to any outgoing email provided they comply with the current [white-list](http://developer.postmarkapp.com/developer-send-api.html#attachments) of accepted email attachments. You may add as many attachments as you like as long as you don't go past the total size limit of 10MB per message.
 
-You can create a PostmarkAttachment using one of two static methods on the
-PostmarkAttachment class, here, we use `fromRawData(...)`:
+#### Including an Attachment with a message
+
+The following illustrates how to add an attachment to a message that will be treated as a file.
 
 ```php
 use Postmark\PostmarkClient;
@@ -25,8 +26,11 @@ $sendResult = $client->sendEmail('sender@example.com',
 	'This is a text body for a test email.',
 	NULL, true, NULL, NULL, NULL, NULL, [$attachment]);
 ```
+### Including an "inline" Attachment
 
-And here, we use the `fromFile(...)` method to read the content of the attachment to the file system.
+The following example works similarly to the example above, except it loads the file content directly from the filesystem. 
+
+In order to maximize compatibility with the most email clients, you should also specify the `$contentId` (the last parameter of the `PostmarkAttachment::fromFile` method. `cid:logo.png` -- notice that this matches the `src=` attribute in the HTML part of the content. Including the `cid:` prefix instructs the Postmark API to treat this attachment as an "inline" attachment, instead of a file attachment, as was shown above. The above example can also accept the `$contentId` parameter.
 
 ```php
 use Postmark\PostmarkClient;
@@ -39,7 +43,7 @@ $currentTime = date("c");
 // This example assumes a file called 'logo.png' is in the same directory
 // as the currently executing `__FILE__`.
 $attachment = PostmarkAttachment::fromFile(dirname(__FILE__) . '/logo.png',
-			"logo.png", "image/png");
+			'logo.png', 'image/png', 'cid:logo.png');
 
 $sendResult = $client->sendEmail('sender@example.com',
 	'recipient@example.com',
@@ -48,5 +52,3 @@ $sendResult = $client->sendEmail('sender@example.com',
 	'This is a text body for a example email.',
 	NULL, true, NULL, NULL, NULL, NULL, [$attachment]);
 ```
-
-Also note that in the example above, we're inlining the image in the HTMLBody of the message, attachments added to messages automatically have `Content-ID` set to the value of the attachment name parameter (in this case, 'logo.png'). This simplifies the process of showing images inline in HTML messages.
