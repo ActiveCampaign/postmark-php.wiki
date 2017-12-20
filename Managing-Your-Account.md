@@ -10,4 +10,4 @@
 
 _In order to use the `PostmarkAdminClient`, you need to use your "Account Token," this is **not the same
 token** as the "Server" Tokens that are used to send and manage email using the `PostmarkClient`._ 
-[You can get your "Account Token" here](https://postmarkapp.com/account/edit).
+[You can get your "Account Token" here](https://postmarkapp.com/api_tokens).
