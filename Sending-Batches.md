@@ -1,5 +1,7 @@
 The Postmark batch API allows you to send up to 500 messages at a time. To do so, create messages that follow the same names as outlined in the [Postmark developer documentation](http://developer.postmarkapp.com/developer-send-api.html).
 
+Please note that the `/batch` endpoint will return a 200-level http status, even when validation for individual messages may fail. Users of these endpoints should check the success and error code for each message in the response from our API (the results are ordered the same as the original messages).
+
 ```php
 // If you are using composer, vendor/autoload.php will be at the root of your project.
 // Take note of this path and make sure it's relative to the script when you run it.
