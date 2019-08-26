@@ -2,7 +2,7 @@ Postmark provides a very powerful templating system that allows you to define an
 
 Templates also automatically inline stylesheets, which makes maintaining them and keeping them looking great in many email clients, a breeze. You can get more detailed information about the templating language (Mustachio), and how the templating system works, here: http://support.postmarkapp.com/article/1077-template-syntax
 
-To use a template, first create it inside of one of your [Postmark Servers](https://account.postmarkapp.com/servers). After you create the template, take a note of the Template's ID, you will use that in the example code below:
+To use a template, first create it inside of one of your [Postmark Servers](https://account.postmarkapp.com/servers). After you create the template, take a note of the template's alias, you will use that in the example code below:
 
 ```php
 <?php
@@ -19,10 +19,21 @@ $client = new PostmarkClient(<server token>);
 $sendResult = $client->sendEmailWithTemplate(
   "sender@example.com",
   "recipient@example.com", 
-  <template-id>, 
+  "template-alias", 
   ["name" => "John Smith"], 
 );
 
 echo $sendResult->message ."\r\n";
 ?>
+```
+
+A Template ID can also be used to identify the template, instead of using the alias:
+
+```php
+$sendResult = $client->sendEmailWithTemplate(
+  "sender@example.com",
+  "recipient@example.com", 
+  <template-id>, 
+  ["name" => "John Smith"], 
+);
 ```
