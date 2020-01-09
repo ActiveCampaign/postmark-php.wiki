@@ -51,7 +51,7 @@ $httpAuth = new HttpAuth("modifiedUser", "modifiedPass");
 $headers = [ "X-Customer-HEADER" => "Modified content"];
 
 // Any parameters passed as NULL will be ignored (their existing values will not be modified).
-$edittedWebhook = $client->editWebhookConfiguration($webhookId, $newUrl, $httpAuth, $headers, $newTriggers);
+$editedWebhook = $client->editWebhookConfiguration($webhookId, $newUrl, $httpAuth, $headers, $newTriggers);
 ```
 
 #### Get a Single Webhook Configuration:
