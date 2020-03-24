@@ -4,19 +4,19 @@ The Postmark API allows sending and tracking emails with as little as a To, From
 
 ```php
 function sendTestMessage(){
-	try{
-        $client = new PostmarkClient("<server token>");
+	try {
+		$client = new PostmarkClient("<server token>");
 		$sendResult = $client->sendEmail("<sender signature>", 
 			"ben@example.com", 
 			"Hello from Postmark!",
 			"This is just a friendly hello from your friends at Postmark.");
-
-	}catch{
+	} catch {
 		// Calls to the $client can throw an exception 
 		// if the request to the API times out.
 	}
 }
 ```
+_Note: By default, the message will be sent via the default transactional Message Stream ("outbound")._
 
 #### Sending Complex Emails:
 
@@ -36,7 +36,8 @@ function sendBatchOfEmails(){
 	    'HtmlBody' => "<html><body><img src=\"cid:attachment-file-name.jpg\"/></body></html>",
 	    'Tag' => "New Year's Email Campaign",
 	    'Headers' => [ "X-CUSTOM-HEADER" => "Header content"],
-		'Attachments' => [$attachment]
+	    'Attachments' => [$attachment],
+	    'MessageStream' => "outbound" // here you can set your custom Message Stream
 	];
 
 	$client = new PostmarkClient("<server token>");
