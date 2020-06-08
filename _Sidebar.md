@@ -13,6 +13,7 @@
 * [Handling Bounces](Handling-Bounces)
 * [Setting up Webhooks](Setting-up-Webhooks)
 * [Managing Suppressions](Managing-Suppressions)
+* [Working with Message Streams](Working-with-Message-Streams)
 * [Managing Your Account](Managing-Your-Account)
 	* [Managing Your Servers](Managing-Your-Servers)
 	* [Managing Your Sender Signatures](Managing-Your-Sender-Signatures)
