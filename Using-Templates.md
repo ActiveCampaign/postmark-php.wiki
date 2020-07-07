@@ -37,3 +37,39 @@ $sendResult = $client->sendEmailWithTemplate(
   ["name" => "John Smith"], 
 );
 ```
+
+#### Sending batches of templated messages:
+
+The Postmark Batch API allows you to send up to 500 messages at a time. To do so, create messages that follow the same names as outlined in the [Postmark Developer Documentation](https://postmarkapp.com/developer/api/templates-api#send-batch-with-templates).
+
+Please note that the `batch` endpoints will return a 200-level http status, even when validation for individual messages may fail. Users of these endpoints should check the success and error code for each message in the response from our API (the results are ordered the same as the original messages).
+
+```php
+require_once('./vendor/autoload.php');
+
+use Postmark\PostmarkClient;
+
+//Create messages that follow the JSON naming convention referenced above.
+$message1 = ['To' => "someone@someplace.com",
+             'Cc' => "someoneelse@someplace.com",
+             'TemplateID' => 12345, // You must pass either a TemplateID or a TemplateAlias
+             'TemplateModel' => ["name" => "John Smith"],
+             'From' => "you@yourdomain.com"];
+
+$message2 = ['To' => "someone@someplace.com",
+             'Cc' => "someoneelse@someplace.com",
+             'TemplateAlias' => "my-template-alias",
+             'TemplateModel' => ["name" => "John Smith"],
+             'From' => "you@yourdomain.com"];
+
+$newClient = new PostmarkClient("server_token");
+
+//Pass the messages as an array to the `sendEmailBatchWithTemplate` function.
+$responses = $newClient->sendEmailBatchWithTemplate([$message1, $message2]);
+
+// The response from the batch API returns an array of responses for each
+// message sent. You can iterate over it to get the individual results of sending.
+foreach($responses as $key => $response){
+    var_dump($response);
+}
+```
