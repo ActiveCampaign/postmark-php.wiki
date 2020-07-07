@@ -49,7 +49,7 @@ require_once('./vendor/autoload.php');
 
 use Postmark\PostmarkClient;
 
-//Create messages that follow the JSON naming convention referenced above.
+// Create messages that follow the JSON naming convention referenced above.
 $message1 = ['To' => "someone@someplace.com",
              'Cc' => "someoneelse@someplace.com",
              'TemplateID' => 12345, // You must pass either a TemplateID or a TemplateAlias
@@ -64,7 +64,7 @@ $message2 = ['To' => "someone@someplace.com",
 
 $newClient = new PostmarkClient("server_token");
 
-//Pass the messages as an array to the `sendEmailBatchWithTemplate` function.
+// Pass the messages as an array to the `sendEmailBatchWithTemplate` function.
 $responses = $newClient->sendEmailBatchWithTemplate([$message1, $message2]);
 
 // The response from the batch API returns an array of responses for each
