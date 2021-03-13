@@ -45,8 +45,11 @@ try{
 		"Hello from Postmark!",
 		"This is just a friendly 'hello' from your friends at Postmark.");
 
+        // Getting the MessageID from the response
+        echo $sendResult->MessageID;
+
 }catch(PostmarkException $ex){
-	// If client is able to communicate with the API in a timely fashion,
+	// If the client is able to communicate with the API in a timely fashion,
 	// but the message data is invalid, or there's a server error,
 	// a PostmarkException can be thrown.
 	echo $ex->httpStatusCode;
@@ -60,7 +63,7 @@ try{
 
 ```
 
-This is the bare-minimum to send an email using the Postmark client, but you can do a great deal more with with the Postmark-PHP library. Take special note that you should replace `<server token>` with the token you obtained in item two of the pre-requisites, and replace `<sender signature>` with the signature you obtained from item three of the pre-requisites above.
+This is the bare-minimum to send an email using the Postmark client, but you can do a great deal more with the Postmark-PHP library. Take special note that you should replace `<server token>` with the token you obtained in item two of the pre-requisites, and replace `<sender signature>` with the signature you obtained from item three of the pre-requisites above.
 
 ### About Responses from API Calls:
 
