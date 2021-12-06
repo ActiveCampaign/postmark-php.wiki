@@ -18,7 +18,7 @@ $adminClient = new PostmarkAdminClient("<account token>");
 // You can 'page' and filter through your list of servers.
 // In this case we skip 10 servers, and take 20 servers,
 // with a names that contain 'test-'.
-$servers = adminClient->listServers(20, 10, 'test-');
+$servers = $adminClient->listServers(20, 10, 'test-');
 
 foreach($servers->servers as $key=>$server){
 	echo $server->name;
@@ -51,5 +51,5 @@ echo $updatedServer->name;
 $adminClient = new PostmarkAdminClient("<account token>");
 
 $serverId = 42;
-$result = adminClient->deleteServer($serverId);
+$result = $adminClient->deleteServer($serverId);
 ```
