@@ -20,7 +20,18 @@ $sendResult = $client->sendEmailWithTemplate(
   "sender@example.com",
   "recipient@example.com", 
   "template-alias", 
-  ["name" => "John Smith"], 
+  ["name" => "John Smith"],
+  true, // Inline CSS
+  NULL, // Tag
+  NULL, // Track opens
+  NULL, // Reply To
+  NULL, // CC
+  NULL, // BCC
+  NULL, // Header array
+  NULL, // Attachment array
+  NULL, // Track links
+  NULL, // Metadata array
+  NULL // Message stream
 );
 
 echo $sendResult->message ."\r\n";
