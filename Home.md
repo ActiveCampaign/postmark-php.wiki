@@ -1,6 +1,6 @@
 ## About Postmark-PHP
 
-**Postmark-PHP** provides an easy to use PHP library that will allow you to leverage the full power of the [Postmark API](https://postmarkapp.com/developer/api/email-api).
+**Postmark-PHP** provides an easy to use PHP library that will allow you to leverage the full power of the [Postmark API](https://postmarkapp.com/developer/api/overview).
 
 ### Getting Started:
 
