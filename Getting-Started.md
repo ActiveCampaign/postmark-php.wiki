@@ -39,28 +39,27 @@ use Postmark\PostmarkClient;
 use Postmark\Models\PostmarkException;
 
 try{
-        $client = new PostmarkClient("<server token>");
-	$sendResult = $client->sendEmail("<sender signature>", 
-		"ben@example.com", 
-		"Hello from Postmark!",
-		"This is just a friendly 'hello' from your friends at Postmark.");
+  $client = new PostmarkClient("<server token>");
+  $sendResult = $client->sendEmail("<sender signature>",
+    "ben@example.com",
+    "Hello from Postmark!",
+    "This is just a friendly 'hello' from your friends at Postmark.");
 
-        // Getting the MessageID from the response
-        echo $sendResult->MessageID;
+  // Getting the MessageID from the response
+  echo $sendResult->MessageID;
 
 }catch(PostmarkException $ex){
-	// If the client is able to communicate with the API in a timely fashion,
-	// but the message data is invalid, or there's a server error,
-	// a PostmarkException can be thrown.
-	echo $ex->httpStatusCode;
-	echo $ex->message;
-	echo $ex->postmarkApiErrorCode;
+  // If the client is able to communicate with the API in a timely fashion,
+  // but the message data is invalid, or there's a server error,
+  // a PostmarkException can be thrown.
+  echo $ex->httpStatusCode;
+  echo $ex->message;
+  echo $ex->postmarkApiErrorCode;
 
 }catch(Exception $generalException){
-	// A general exception is thrown if the API
-	// was unreachable or times out.
+  // A general exception is thrown if the API
+  // was unreachable or times out.
 }
-
 ```
 
 This is the bare-minimum to send an email using the Postmark client, but you can do a great deal more with the Postmark-PHP library. Take special note that you should replace `<server token>` with the token you obtained in item two of the pre-requisites, and replace `<sender signature>` with the signature you obtained from item three of the pre-requisites above.
