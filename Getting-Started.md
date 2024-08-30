@@ -2,8 +2,8 @@ Getting started with Postmark is very easy. Let's talk about pre-requisites:
 
 ### Pre-requisites:
 1. A Postmark Account: [Sign up for a new account](https://postmarkapp.com/sign_up).
-2. A "Server Token": [Set up a new 'server' in your account](https://postmarkapp.com/servers).
-3. A "Sender Signature": [Create a sender signature](https://postmarkapp.com/signatures/new).
+2. A "Server Token": [Set up a new 'server' in your account](https://account.postmarkapp.com/servers).
+3. A "Sender Signature": [Create a sender signature](https://account.postmarkapp.com/signatures/new).
 
 ### Installation:
 
