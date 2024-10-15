@@ -8,10 +8,6 @@ Another important point is due to the nature of the integration tests, you may n
 
 To run the tests locally, a copy of the `testing_keys.json.example` file needs to be copied to `testing_keys.json` and filled with appropriate values. The `testing_keys.json` file is ignored from the repo, so it is safe to put private tokens/domains in this file, and be assured that they will not accidentally get published to GitHub.
 
-#### Using Travis CI with your fork:
-
-If you have a fork of the project set up in Travis CI, you can use `set_travis_vars.sh` script to publish variables found in `testing_keys.json` to Travis. Again, these will remain private, as they are encrypted and never displayed publicly by the Travis interface/system.
-
 ### Downsides of Integration Tests
 
 One of the critical downsides of Integration Tests is that they are inherently harder to configure. As a policy Postmark makes every effort to prevent spam from being sent through our API. One consequence of this policy is that _Postmark will not publish any "test" tokens for potential contributors to use for running integration tests of our libraries_. The reason for this is that publicly exposing tokens in this repository could allow a spammer to send a limited amount of junk email through our system. 
