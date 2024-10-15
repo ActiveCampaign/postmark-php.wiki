@@ -16,7 +16,9 @@ function sendTestMessage(){
 	}
 }
 ```
-_Note: By default, the message will be sent via the default transactional Message Stream ("outbound")._
+
+> [!NOTE]  
+> By default, the message will be sent via the default transactional Message Stream ("outbound").
 
 #### Sending Complex Emails:
 
@@ -47,6 +49,29 @@ function sendBatchOfEmails(){
 ```
 
 _Take special note that you can enable and disable message tracking (only messages with an HTML body can be tracked). You may also set custom headers, as well include attachments (Here, it's referenced by the `img` tag of the HTML email body)._
+
+#### Sending Email with a foreach loop:
+
+> [!TIP]  
+> Arrays can be useful when fetching emails from a database then passing the email array to the Postmark client.
+
+```php
+$to = ["ben@example.com", "chris@example.com"];
+
+try {
+    $client = new PostmarkClient("<server token>");
+    $sendResult = $client->sendEmail("<sender signature>", 
+        $to, 
+        "Hello from Postmark!",
+        "This is just a friendly hello from your friends at Postmark.");
+} catch {
+    // Calls to the $client can throw an exception 
+    // if the request to the API times out.
+}
+```
+
+> [!IMPORTANT]  
+> Postmark limits a maximum of 50 recipients in total. This total includes all to, cc, and bcc emails.
 
 #### Send a Batch of Email:
 
