@@ -101,4 +101,4 @@ foreach($responses as $key=>$response){
 }
 ```
 
-For more information about what fields can be set on messages, refer to the [Postmark developer documentation](http://developer.postmarkapp.com/developer-send-api.html).
+For more information about what fields can be set on messages, refer to the [Postmark developer documentation](https://postmarkapp.com/developer/user-guide/send-email-with-api).
