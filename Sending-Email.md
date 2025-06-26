@@ -28,7 +28,7 @@ use Postmark\PostmarkClient;
 
 function sendBatchOfEmails(){
 	$attachment = PostmarkAttachment::fromFile
-	                  (dirname(__FILE__). '/test.jpg', 'attachment-file-name.jpg', image/jpg');
+	                  (dirname(__FILE__). '/test.jpg', 'attachment-file-name.jpg', 'image/jpg');
 	$message = [
 	    'To' => "recipient@example.com",
 	    'From' => "sender@example.com",
